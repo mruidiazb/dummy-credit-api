@@ -1,0 +1,1260 @@
+{
+  "info": {
+    "_postman_id": "1864c73f-cc77-4827-9b02-9f8ad697b892",
+    "name": "Dummy-Credit-FGA-ReBAC",
+    "description": "Local credit workflow API. Set username and basicPassword to the account values in .env.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9336730"
+  },
+  "item": [
+    {
+      "name": "Requests_APIs_Credit",
+      "item": [
+        {
+          "name": "00_Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n    1. Crear solicitud de crédito (asesor - request)\r\n    2. Enviar Documentos (asesor - Submit)\r\n    3. Asignar Analista Riesgo (operaciones - Assign RiskAnalyst)\r\n    4. Validar Documentos (operaciones - Filtro)\r\n    5. Evaluar riesgo (Risk Assessment) - Aprobar/Rechazar\r\n    6. Aprobación del Gerente\r\n    7. Desembolso (operaciones)\r\n    8. Consultar Solicitud (asesor)\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "01_CreateRequest (asesor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Created', () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set('creditRequestId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amountUsd\": {{amountUsdDos}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests"
+              ]
+            },
+            "description": "Creates and persists a USD request."
+          },
+          "response": []
+        },
+        {
+          "name": "01_CreateRequest (asesor2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Created', () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set('creditRequestId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-asesor2}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-asesor2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amountUsd\": {{amountUsdDos}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests"
+              ]
+            },
+            "description": "Creates and persists a USD request."
+          },
+          "response": []
+        },
+        {
+          "name": "01_CreateRequest (asesor3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Created', () => pm.response.to.have.status(201));\nif (pm.response.code === 201) pm.collectionVariables.set('creditRequestId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-asesor3}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-asesor3}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amountUsd\": {{amountUsdTres}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests"
+              ]
+            },
+            "description": "Creates and persists a USD request."
+          },
+          "response": []
+        },
+        {
+          "name": "02_SubmitDocuments (asesor)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02_SubmitDocuments (asesor2)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-asesor2}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-asesor2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02_SubmitDocuments (asesor3)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-asesor3}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-asesor3}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03_AssignRiskAnalyst (operations)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-operaciones}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-operaciones}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analystUsername\": \"{{riskAnalystUsername}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/requests/{{creditRequestId}}/risk-assignment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "requests",
+                "{{creditRequestId}}",
+                "risk-assignment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04_ValidateDocuments (operations)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-operaciones}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-operaciones}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accepted\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/documents/validation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "documents",
+                "validation"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05_RiskAssessment (analyst) Approve",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-analista}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-analista}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\", //REJECT\n  \"suspicious\": false   //true\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/risk-assessment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "risk-assessment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05_RiskAssessment (analyst) Reject",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-analista}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-analista}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"REJECT\", //APPROVE\n  \"suspicious\": true    //false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/risk-assessment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "risk-assessment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06_ManagerApproval (gerente)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-gerente}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-gerente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/approval",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "approval"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06_07_Desembolso (operations)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-operaciones}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-operaciones}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/disbursement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "disbursement"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (asesor1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (asesor2)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-asesor2}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-asesor2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (asesor3)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-asesor3}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-asesor3}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (supervisor)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-supervisor}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-supervisor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (gerente)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-gerente}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-gerente}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (auditor)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-auditor}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-auditor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08_Consultar_Solicitud (analyst)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-analista}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-analista}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09_Trazabilidad_Solicitud (auditor)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-auditor}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-auditor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests/{{creditRequestId}}/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests",
+                "{{creditRequestId}}",
+                "audit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10_List visible requests (supervisor)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username-supervisor}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{basicPassword-supervisor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "requests"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Others",
+      "item": [
+        {
+          "name": "API health",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/healthz---",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "healthz---"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Documentation",
+      "item": [
+        {
+          "name": "Docs_Prueba_Paso_a_Paso",
+          "request": {
+            "method": "OPTIONS",
+            "header": [],
+            "url": {
+              "raw": "NA",
+              "host": [
+                "NA"
+              ]
+            },
+            "description": "## 1\\. Verifica que los servicios estén listos\n\nEn PowerShell:\n\n```\ndocker compose ps\nInvoke-RestMethod http://localhost:8082/api/v1/health\n\n ```\n\n`openfga-migrate` puede aparecer como `Exited`; es un proceso de una sola ejecución. OpenFGA debe quedar `healthy` y la API debe responder con estado `UP`.\n\n## 2\\. Prepara Postman\n\nImporta la colección \\[Dummy Credit API\\](B:/_DEV-1129_/Workspace_Antigravity/Authorization-Models/postman/Dummy Credit API.postman_collection.json). Configura estas variables:\n\n- `baseUrl`: `http://localhost:8082`\n    \n- `username`: el usuario del rol que vas a probar\n    \n- `basicPassword`: la contraseña de ese usuario tomada de `.env`\n    \n- `riskAnalystUsername`: `analista1`\n    \n- `amountUsd`: usa `50000.25` para probar aprobación de gerente\n    \n\nLa colección no guarda contraseñas. Al cambiar de etapa, cambia `username` y `basicPassword` por el par del rol correspondiente.\n\n## 3\\. Ejecuta una solicitud de más de USD 50.000\n\nUsa las llamadas de la colección en este orden:\n\n1. Como `asesor1`, ejecuta **Create request (advisor)**. Debe responder `201` y guardar `creditRequestId`.\n    \n2. Con el mismo asesor, ejecuta **Submit documents (advisor)**.\n    \n3. Como `operaciones1`, ejecuta **Assign risk analyst** y luego **Validate documents (operations)**. Deja `accepted` en `true`.\n    \n4. Como `analista1`, ejecuta **Risk assessment** con `decision: \"APPROVE\"` y `suspicious: false`.\n    \n5. Como `gerente1`, ejecuta **Manager approval**.\n    \n6. Como `operaciones1`, ejecuta **Disburse**.\n    \n7. Como `auditor1`, ejecuta **Get request** y **Audit trail**. Después del desembolso el auditor ya puede ver la solicitud.\n    \n\nLas respuestas muestran los estados —por ejemplo, `document_validation`, `risk_analysis`, `approval`, `approved` y `disbursed`— y la colección conserva el ID para las siguientes llamadas.\n\n## 4\\. Prueba el umbral y los demás permisos\n\nPara probar el caso límite, crea otra solicitud con `amountUsd: 50000`. Tras la evaluación positiva del analista debe quedar `approved` automáticamente; **no** ejecutes la aprobación del gerente.\n\nTambién puedes comprobar estos accesos:\n\n- Como `asesor2`, intenta consultar la solicitud creada por `asesor1`: debería denegarse.\n    \n- Como `supervisor1`, consulta una solicitud del equipo comercial: debería permitirse.\n    \n- Crea una tercera solicitud y, en la evaluación de riesgo, usa `decision: \"REJECT\"` y `suspicious: true`. Como `fraude1`, prueba **Get request**: podrá ver el caso sospechoso.\n    \n\n## 5\\. Confirma los datos guardados\n\nEn el SQL Editor de Supabase:\n\n```\nSELECT id, creator, team_id, amount_cents, status, suspicious, created_at\nFROM public.credit_requests\nORDER BY created_at DESC;\nSELECT request_id, actor_username, action, previous_status, new_status, occurred_at\nFROM public.audit_events\nORDER BY occurred_at DESC;\n\n ```\n\nLa API guarda la solicitud en `credit_requests` y agrega un evento por cada acción en `audit_events`. OpenFGA persiste sus relaciones por separado en sus tablas internas de la misma base; la aplicación las escribe mediante el SDK, no con estas consultas SQL."
+          },
+          "response": []
+        },
+        {
+          "name": "authorization-model.json",
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"schema_version\": \"1.1\",\r\n    \"type_definitions\": [\r\n        {\r\n            \"type\": \"user\"\r\n        },\r\n        {\r\n            \"metadata\": {\r\n                \"relations\": {\r\n                    \"member\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    },\r\n                    \"supervisor\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    }\r\n                }\r\n            },\r\n            \"relations\": {\r\n                \"member\": {\r\n                    \"this\": {}\r\n                },\r\n                \"supervisor\": {\r\n                    \"this\": {}\r\n                }\r\n            },\r\n            \"type\": \"team\"\r\n        },\r\n        {\r\n            \"metadata\": {\r\n                \"relations\": {\r\n                    \"assigned_risk_analyst\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    },\r\n                    \"auditor\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"condition\": \"request_is_disbursed\",\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    },\r\n                    \"can_approve\": {},\r\n                    \"can_evaluate\": {},\r\n                    \"can_review_fraud\": {},\r\n                    \"can_view\": {},\r\n                    \"creator\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    },\r\n                    \"fraud_analyst\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"condition\": \"request_is_suspicious\",\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    },\r\n                    \"manager\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"condition\": \"amount_over_50000_usd\",\r\n                                \"type\": \"user\"\r\n                            }\r\n                        ]\r\n                    },\r\n                    \"team\": {\r\n                        \"directly_related_user_types\": [\r\n                            {\r\n                                \"type\": \"team\"\r\n                            }\r\n                        ]\r\n                    }\r\n                }\r\n            },\r\n            \"relations\": {\r\n                \"assigned_risk_analyst\": {\r\n                    \"this\": {}\r\n                },\r\n                \"auditor\": {\r\n                    \"this\": {}\r\n                },\r\n                \"can_approve\": {\r\n                    \"computedUserset\": {\r\n                        \"relation\": \"manager\"\r\n                    }\r\n                },\r\n                \"can_evaluate\": {\r\n                    \"computedUserset\": {\r\n                        \"relation\": \"assigned_risk_analyst\"\r\n                    }\r\n                },\r\n                \"can_review_fraud\": {\r\n                    \"computedUserset\": {\r\n                        \"relation\": \"fraud_analyst\"\r\n                    }\r\n                },\r\n                \"can_view\": {\r\n                    \"union\": {\r\n                        \"child\": [\r\n                            {\r\n                                \"computedUserset\": {\r\n                                    \"relation\": \"creator\"\r\n                                }\r\n                            },\r\n                            {\r\n                                \"tupleToUserset\": {\r\n                                    \"computedUserset\": {\r\n                                        \"relation\": \"supervisor\"\r\n                                    },\r\n                                    \"tupleset\": {\r\n                                        \"relation\": \"team\"\r\n                                    }\r\n                                }\r\n                            },\r\n                            {\r\n                                \"computedUserset\": {\r\n                                    \"relation\": \"assigned_risk_analyst\"\r\n                                }\r\n                            },\r\n                            {\r\n                                \"computedUserset\": {\r\n                                    \"relation\": \"manager\"\r\n                                }\r\n                            },\r\n                            {\r\n                                \"computedUserset\": {\r\n                                    \"relation\": \"auditor\"\r\n                                }\r\n                            },\r\n                            {\r\n                                \"computedUserset\": {\r\n                                    \"relation\": \"fraud_analyst\"\r\n                                }\r\n                            }\r\n                        ]\r\n                    }\r\n                },\r\n                \"creator\": {\r\n                    \"this\": {}\r\n                },\r\n                \"fraud_analyst\": {\r\n                    \"this\": {}\r\n                },\r\n                \"manager\": {\r\n                    \"this\": {}\r\n                },\r\n                \"team\": {\r\n                    \"this\": {}\r\n                }\r\n            },\r\n            \"type\": \"credit_request\"\r\n        }\r\n    ],\r\n    \"conditions\": {\r\n        \"amount_over_50000_usd\": {\r\n            \"expression\": \"amount_cents \\u003e 5000000\",\r\n            \"name\": \"amount_over_50000_usd\",\r\n            \"parameters\": {\r\n                \"amount_cents\": {\r\n                    \"type_name\": \"TYPE_NAME_INT\"\r\n                }\r\n            }\r\n        },\r\n        \"request_is_disbursed\": {\r\n            \"expression\": \"status == \\\"disbursed\\\"\",\r\n            \"name\": \"request_is_disbursed\",\r\n            \"parameters\": {\r\n                \"status\": {\r\n                    \"type_name\": \"TYPE_NAME_STRING\"\r\n                }\r\n            }\r\n        },\r\n        \"request_is_suspicious\": {\r\n            \"expression\": \"is_suspicious\",\r\n            \"name\": \"request_is_suspicious\",\r\n            \"parameters\": {\r\n                \"is_suspicious\": {\r\n                    \"type_name\": \"TYPE_NAME_BOOL\"\r\n                }\r\n            }\r\n        }\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "APIs-OpenFGA",
+      "item": [
+        {
+          "name": "Stores",
+          "item": [
+            {
+              "name": "OpenFGA_View_Stores",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/stores",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "stores"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "OpenFGA_View_Stores_id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/stores/{{id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "stores",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "OpenFGA_View_Stores_id_Models",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/stores/{{id}}/authorization-models",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "stores",
+                    "{{id}}",
+                    "authorization-models"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Check-List-Read-Write",
+          "item": [
+            {
+              "name": "Auth-Check",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http:/localhost:8080/checkXX",
+                  "host": [
+                    "http"
+                  ],
+                  "port": "",
+                  "path": [
+                    "localhost:8080",
+                    "checkXX"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Auth-ListObjects",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Auth-ListUsers",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Relations-Write",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Relations-Read",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Model-WriteAuthorizationModel",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "health-authz",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/healthz",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "healthz"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username-gerente}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{basicPassword-gerente}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "username",
+      "value": "asesor1",
+      "description": "Use the username for the role you are testing."
+    },
+    {
+      "key": "basicPassword",
+      "value": "",
+      "description": "Copy that account's password from the ignored .env file."
+    },
+    {
+      "key": "creditRequestId",
+      "value": ""
+    },
+    {
+      "key": "amountUsd",
+      "value": "50000.25"
+    },
+    {
+      "key": "riskAnalystUsername",
+      "value": "analista1"
+    },
+    {
+      "key": "username-analista",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-analista",
+      "value": ""
+    },
+    {
+      "key": "username-operaciones",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-operaciones",
+      "value": ""
+    },
+    {
+      "key": "username-gerente",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-gerente",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-auditor",
+      "value": ""
+    },
+    {
+      "key": "username-auditor",
+      "value": ""
+    },
+    {
+      "key": "amountUsdDos",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-asesor2",
+      "value": ""
+    },
+    {
+      "key": "username-asesor2",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-supervisor",
+      "value": ""
+    },
+    {
+      "key": "username-supervisor",
+      "value": ""
+    },
+    {
+      "key": "basicPassword-asesor3",
+      "value": ""
+    },
+    {
+      "key": "username-asesor3",
+      "value": ""
+    },
+    {
+      "key": "amountUsdTres",
+      "value": ""
+    }
+  ]
+}
