@@ -1,0 +1,39 @@
+# Authorization policy for Dummy Credit. Monetary amounts are USD.
+# Request state, suspicion marker, and amount are authoritative domain data;
+# the API supplies them as condition context for permission checks.
+model
+  schema 1.1
+
+type user
+
+type team
+  relations
+    define member: [user]
+    define supervisor: [user]
+
+type credit_request
+  relations
+    define creator: [user]
+    define assigned_risk_analyst: [user]
+    define team: [team]
+    define manager: [user with amount_over_50000_usd]
+    define auditor: [user with request_is_disbursed]
+    define fraud_analyst: [user with request_is_suspicious]
+
+    # Assigned roles can access only within their relationship and condition.
+    define can_view: creator or (supervisor from team) or assigned_risk_analyst or manager or auditor or fraud_analyst
+    define can_evaluate: assigned_risk_analyst
+    define can_approve: manager
+    define can_review_fraud: fraud_analyst
+
+condition amount_over_50000_usd(amount_cents: int) {
+  amount_cents > 5000000
+}
+
+condition request_is_disbursed(status: string) {
+  status == "disbursed"
+}
+
+condition request_is_suspicious(is_suspicious: bool) {
+  is_suspicious
+}

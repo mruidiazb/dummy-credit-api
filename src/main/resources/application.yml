@@ -1,0 +1,81 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: dummy-credit
+  profiles:
+    default: local
+  jackson:
+    default-property-inclusion: non_null
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dummycredit?currentSchema=public}
+    username: ${SPRING_DATASOURCE_USERNAME:dummycredit}
+    password: ${SPRING_DATASOURCE_PASSWORD:${SUPABASE_PASSWORD:}}
+  flyway:
+    enabled: true
+    schemas: public
+    default-schema: public
+    create-schemas: true
+    baseline-on-migrate: true
+    baseline-version: 0
+
+server:
+  port: ${SERVER_PORT:8082}
+
+openfga:
+  api-url: ${OPENFGA_API_URL:http://localhost:8080}
+  store-id: ${OPENFGA_STORE_ID:}
+  authorization-model-id: ${OPENFGA_AUTHORIZATION_MODEL_ID:}
+  store-name: ${OPENFGA_STORE_NAME:Dummy Credit Authorization Models}
+  team-id: ${OPENFGA_TEAM_ID:commercial-team-1}
+
+app:
+  security:
+    users:
+      accounts:
+          advisor1:
+            username: ${DUMMY_CREDIT_ADVISOR_1_USERNAME:asesor1}
+            password: ${DUMMY_CREDIT_ADVISOR_1_PASSWORD}
+            roles: [ADVISOR]
+          advisor2:
+            username: ${DUMMY_CREDIT_ADVISOR_2_USERNAME:asesor2}
+            password: ${DUMMY_CREDIT_ADVISOR_2_PASSWORD}
+            roles: [ADVISOR]
+          advisor3:
+            username: ${DUMMY_CREDIT_ADVISOR_3_USERNAME:asesor3}
+            password: ${DUMMY_CREDIT_ADVISOR_3_PASSWORD}
+            roles: [ADVISOR]
+          supervisor:
+            username: ${DUMMY_CREDIT_SUPERVISOR_USERNAME:supervisor1}
+            password: ${DUMMY_CREDIT_SUPERVISOR_PASSWORD}
+            roles: [SUPERVISOR]
+          riskAnalyst:
+            username: ${DUMMY_CREDIT_RISK_ANALYST_USERNAME:analista1}
+            password: ${DUMMY_CREDIT_RISK_ANALYST_PASSWORD}
+            roles: [RISK_ANALYST]
+          creditManager:
+            username: ${DUMMY_CREDIT_MANAGER_USERNAME:gerente1}
+            password: ${DUMMY_CREDIT_MANAGER_PASSWORD}
+            roles: [CREDIT_MANAGER]
+          auditor:
+            username: ${DUMMY_CREDIT_AUDITOR_USERNAME:auditor1}
+            password: ${DUMMY_CREDIT_AUDITOR_PASSWORD}
+            roles: [AUDITOR]
+          fraudAnalyst:
+            username: ${DUMMY_CREDIT_FRAUD_ANALYST_USERNAME:fraude1}
+            password: ${DUMMY_CREDIT_FRAUD_ANALYST_PASSWORD}
+            roles: [FRAUD_ANALYST]
+          operations:
+            username: ${DUMMY_CREDIT_OPERATIONS_USERNAME:operaciones1}
+            password: ${DUMMY_CREDIT_OPERATIONS_PASSWORD}
+            roles: [OPERATIONS]
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

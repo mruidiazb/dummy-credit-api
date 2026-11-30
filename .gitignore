@@ -1,24 +1,30 @@
 # Compiled class file
 *.class
 
-# Log file
+# Logs
 *.log
+logs/*
+!logs/.gitkeep
 
-# BlueJ files
-*.ctxt
+# Maven
+/target/
+/data/
+/presentaciones/
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+# IDE and OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
 
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
+# Local secrets and environment
+.env
+.pptx
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# Publish only the finished JConf deck; keep source drafts and other decks local.
+!/presentaciones/
+/presentaciones/*
+!/presentaciones/OpenFGA-charla.pptx
+
+# Temporary presentation rendering and editing artifacts
+/.presentation-build/
